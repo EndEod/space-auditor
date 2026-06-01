@@ -1067,6 +1067,171 @@
 
 
 
+
+  /* ===== 추가: 고객 불안 입구 4문 섹션 ===== */
+  .customer-entry-section {
+    padding: 34px 0 10px;
+  }
+
+  .customer-entry-card {
+    border: 1px solid rgba(35, 49, 66, 0.14);
+    border-radius: 30px;
+    background:
+      radial-gradient(circle at top right, rgba(22, 130, 74, 0.10), transparent 34%),
+      radial-gradient(circle at bottom left, rgba(11, 99, 206, 0.10), transparent 34%),
+      linear-gradient(180deg, #ffffff 0%, #fbfcfd 100%);
+    box-shadow: var(--shadow);
+    padding: 34px;
+    overflow: hidden;
+  }
+
+  .customer-entry-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .customer-entry-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .customer-entry-title {
+    margin: 0;
+    font-size: clamp(2.1rem, 4.6vw, 4.35rem);
+    line-height: 1.08;
+    letter-spacing: -0.07em;
+    color: var(--primary-dark);
+    word-break: keep-all;
+  }
+
+  .customer-entry-title span {
+    color: var(--accent-dark);
+  }
+
+  .customer-entry-desc {
+    margin: 18px 0 0;
+    color: var(--sub);
+    font-size: 1.07rem;
+    word-break: keep-all;
+  }
+
+  .customer-entry-desc strong {
+    color: var(--primary);
+  }
+
+  .entry-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .entry-action-row .btn {
+    min-height: 48px;
+    padding: 12px 15px;
+  }
+
+  .symptom-door-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .symptom-door {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.92);
+    box-shadow: var(--shadow-sm);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 188px;
+  }
+
+  .symptom-door strong {
+    display: block;
+    color: var(--primary-dark);
+    font-size: 1.05rem;
+    line-height: 1.38;
+    letter-spacing: -0.035em;
+    word-break: keep-all;
+  }
+
+  .symptom-door p {
+    margin: 8px 0 14px;
+    color: var(--sub);
+    font-size: 0.92rem;
+    line-height: 1.58;
+    word-break: keep-all;
+  }
+
+  .symptom-door button {
+    width: fit-content;
+    border: 1px solid var(--border);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 999px;
+    padding: 8px 11px;
+    font-weight: 900;
+    font-size: 0.83rem;
+  }
+
+  .symptom-door button:hover {
+    border-color: var(--primary);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .entry-note {
+    margin-top: 16px;
+    padding: 13px 15px;
+    border: 1px solid #eee1cf;
+    border-radius: 16px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-weight: 820;
+    font-size: 0.92rem;
+    word-break: keep-all;
+  }
+
+  @media (max-width: 900px) {
+    .customer-entry-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .symptom-door-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .customer-entry-section {
+      padding-top: 20px;
+    }
+
+    .customer-entry-card {
+      padding: 22px 18px;
+      border-radius: 24px;
+    }
+
+    .customer-entry-title {
+      font-size: 2.15rem;
+    }
+
+    .entry-action-row .btn {
+      width: 100%;
+    }
+
+    .symptom-door-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   /* ===== 5분 위반건축물 셀프 체크리스트 추가 영역 ===== */
   .quick-check-section {
     padding: 24px 0 10px;
@@ -1468,6 +1633,73 @@
 <main class="page">
   <section class="section-panel active" id="home-panel">
 
+    <!-- ===== 추가: 고객 불안 입구 4문 섹션 ===== -->
+    <section class="customer-entry-section" id="start-here" aria-labelledby="start-here-title">
+      <div class="customer-entry-card">
+        <div class="customer-entry-grid">
+          <div class="customer-entry-copy">
+            <div>
+              <div class="eyebrow">START WITH YOUR SITUATION</div>
+              <h1 class="customer-entry-title" id="start-here-title">
+                우리 집,<br>
+                <span>어디부터</span><br>
+                고쳐야 할까요?
+              </h1>
+              <p class="customer-entry-desc">
+                위반건축물, 도면 없음, 창호·단열·곰팡이, 견적 불안까지<br>
+                <strong>공사 전에 건축사가 먼저 현황을 정리합니다.</strong>
+              </p>
+
+              <div class="entry-action-row">
+                <button type="button" class="btn primary" onclick="trackAuditor('click_start_check'); scrollToSection('five-minute-checklist')">5분 자가체크 시작하기</button>
+                <button type="button" class="btn accent" onclick="openContactWithMessage('라이트 오디트', '[건축물대장 보내기 요청]\n건축물대장과 현재 현황이 맞는지 먼저 확인하고 싶습니다.\n대장 사진 또는 PDF를 보내드리겠습니다.', 'click_building_register_cta')">건축물대장 보내기</button>
+                <button type="button" class="btn green" onclick="trackAuditor('click_talk_cta'); window.open('https://talk.naver.com/W4HB1I','_blank')">네이버 톡톡으로 묻기</button>
+              </div>
+            </div>
+
+            <div class="entry-note">
+              상품명부터 고르지 않아도 됩니다. 지금 불안한 장면을 먼저 고르면,
+              도면소생술·라이트 오디트·그린리모델링 사전판단 중 어디로 가야 하는지 이어집니다.
+            </div>
+          </div>
+
+          <div class="symptom-door-grid" aria-label="고객 불안별 빠른 선택">
+            <article class="symptom-door">
+              <div>
+                <strong>위반건축물 이야기를 들으셨나요?</strong>
+                <p>벌금보다 먼저, 건축물대장과 실제 현황이 어떻게 다른지 확인해야 합니다.</p>
+              </div>
+              <button type="button" onclick="trackAuditor('click_symptom_violation'); scrollToSection('five-minute-checklist')">위반 리스크 체크</button>
+            </article>
+
+            <article class="symptom-door">
+              <div>
+                <strong>리모델링 견적이 업체마다 다른가요?</strong>
+                <p>도면과 면적 기준이 없으면 견적 비교는 추측 게임이 됩니다.</p>
+              </div>
+              <button type="button" onclick="trackAuditor('click_symptom_drawing_quote'); scrollToSection('drawing-section')">도면 기준 만들기</button>
+            </article>
+
+            <article class="symptom-door">
+              <div>
+                <strong>창호·단열·곰팡이·난방비가 걱정인가요?</strong>
+                <p>도배 전에 원인부터 봐야 같은 돈을 두 번 쓰지 않습니다.</p>
+              </div>
+              <button type="button" onclick="trackAuditor('click_symptom_green'); scrollToSection('green-remodeling-section')">그린리모델링 보기</button>
+            </article>
+
+            <article class="symptom-door">
+              <div>
+                <strong>매입 전, 이 건물 사도 되는지 불안한가요?</strong>
+                <p>계약금 전에 대장·위반·도면·공사 범위를 먼저 보세요.</p>
+              </div>
+              <button type="button" onclick="openContactWithMessage('라이트 오디트', '[매입 전 사전판단 요청]\n매수 예정 건물의 건축물대장, 위반 가능성, 리모델링 가능 범위를 먼저 보고 싶습니다.', 'click_symptom_buying')">매입 전 상담</button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== 추가 끝 ===== -->
 
     <!-- ===== 추가: 첫 화면 5분 위반건축물 셀프 체크리스트 ===== -->
     <section class="quick-check-section" id="five-minute-checklist" aria-labelledby="five-minute-checklist-title">
@@ -2502,6 +2734,7 @@
 
   let surveyData = {};
   let currentResult = "";
+  let fiveMinCheckStarted = false;
 
   function trackAuditor(eventName, params = {}) {
     if (typeof gtag === "function") {
@@ -2519,6 +2752,9 @@
       target.classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
       trackAuditor("view_panel", { panel: panelId });
+      if (panelId === "contact-panel") {
+        trackAuditor("view_contact_form");
+      }
     }
   }
 
@@ -2560,6 +2796,21 @@
         msg.value = `[문의 상품: ${productName}]\n` + msg.value;
       }
     }
+  }
+
+  function openContactWithMessage(productName, messageText, eventName = "open_contact_prefill") {
+    showPanel("contact-panel");
+    setProduct(productName);
+
+    setTimeout(() => {
+      const message = document.getElementById("contact-message");
+      if (message) {
+        message.value = messageText;
+        message.focus();
+      }
+    }, 80);
+
+    trackAuditor(eventName, { product_name: productName });
   }
 
   function getLeadButton(actionName) {
@@ -2664,10 +2915,13 @@
         const queued = navigator.sendBeacon(SCRIPT_URL, blob);
 
         if (queued) {
-          trackAuditor("lead_submit_success", {
+          const leadParams = {
             lead_type: enriched.type || "unknown",
-            product_name: enriched.product || ""
-          });
+            product_name: enriched.product || "",
+            method: "website_form"
+          };
+          trackAuditor("lead_submit_success", leadParams);
+          trackAuditor("generate_lead", leadParams);
           return true;
         }
       }
@@ -2680,10 +2934,13 @@
         body: bodyText
       });
 
-      trackAuditor("lead_submit_success", {
+      const leadParams = {
         lead_type: enriched.type || "unknown",
-        product_name: enriched.product || ""
-      });
+        product_name: enriched.product || "",
+        method: "website_form"
+      };
+      trackAuditor("lead_submit_success", leadParams);
+      trackAuditor("generate_lead", leadParams);
       return true;
     } catch (error) {
       console.error(error);
@@ -3272,6 +3529,15 @@
     if (!score || !result) return;
 
     const summary = collectFiveMinChecklist();
+
+    if (summary.checked.length > 0 && !fiveMinCheckStarted) {
+      fiveMinCheckStarted = true;
+      trackAuditor("five_min_check_start", {
+        red_count: summary.red.length,
+        yellow_count: summary.yellow.length
+      });
+    }
+
     score.innerText = `체크 ${summary.checked.length}개 · 빨간불 ${summary.red.length}개 · 노란불 ${summary.yellow.length}개`;
     result.className = `quick-check-result ${summary.level}`;
     result.innerText = `${summary.headline}\n${summary.detail}`;
@@ -3281,6 +3547,7 @@
     document.querySelectorAll(".five-min-check").forEach(check => {
       check.checked = false;
     });
+    fiveMinCheckStarted = false;
     updateFiveMinChecklist();
     if (typeof trackAuditor === "function") {
       trackAuditor("five_min_check_reset");
