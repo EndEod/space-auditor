@@ -1761,6 +1761,61 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.section-panel.active{animation:none}}
 
+.book-tools{margin:4px 0 18px}
+.book-filters,#sa-regions,.book-line,.book-query,#sa-flags,.book-actions{display:flex;align-items:center;gap:9px}
+.book-filters{flex-wrap:wrap}
+#sa-regions{gap:5px;margin-right:auto;flex-wrap:wrap}
+#sa-regions button,#sa-index,.book-query,.book-select select{padding:11px 15px;color:var(--sa-ink);border-radius:8px;border:1px solid #c9d8d3;background:#fff;font-size:.96rem;min-height:46px;font-weight:560}
+#sa-regions button[aria-pressed=true],#sa-index{background:#e9f5ef;border-color:#94baac;color:#104f46;font-weight:730}
+#sa-index:hover,#sa-regions button:hover{border-color:var(--sa)}
+.book-query{min-width:0;flex:1 0 180px;max-width:280px;color:#536b66}
+.book-query input{background:none;border:none;width:100%;font:inherit;color:var(--sa-ink);min-width:0;font-size:1rem;height:22px;padding:0}
+.book-select,.sa-pair select{position:relative}
+.book-select select,.sa-pair select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%2330584c' stroke-width='1.75'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:32px;width:100%;cursor:pointer}
+#sa-directory{border:1px solid var(--sa-rule);border-radius:12px;background:white;padding:0 18px 8px;margin:12px 0 0}
+.book-line{justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--sa-rule);font-size:.96rem}
+.book-line button{border:0;background:none;font-weight:600;color:var(--sa);padding:5px}
+#sa-list{max-height:min(39vh,340px);overflow:auto;overscroll-behavior:contain}
+#sa-list button{display:grid;grid-template-columns:7.4rem 1fr 9.8rem;align-items:center;text-align:left;gap:18px;background:white;color:var(--sa-ink);font:inherit;font-size:1rem;border:none;border-bottom:1px solid #e8eeeb;padding:14px 10px;width:100%;line-height:1.5}
+#sa-list button[aria-current=true],#sa-list button:hover{background:var(--sa-soft)}
+#sa-list button strong{font-size:.96rem;color:#145d50}
+#sa-list button span:last-child{font-size:.88rem;text-align:right;color:#496961}
+#sa-list button[data-missing=true] span:last-child{color:#8f521a}
+#sa-state{margin:10px 0 0;font-size:.94rem;color:#714515}
+#sa-state:empty{display:none}
+#sa-flags{flex-wrap:wrap;margin:0 0 14px;gap:6px}
+#sa-flags span{color:#13554c;background:#deede6;border-radius:5px;padding:4px 8px;font-size:.875rem;font-weight:650}
+#sa-flags span[data-absent=true]{color:#824911;background:#fff0d9}
+#sa-question{overflow-wrap:anywhere}
+#sa-reader{scroll-margin-top:120px}
+.sa-spread.no-numbers{grid-template-columns:1fr}
+#sa-rows td{font-variant-numeric:tabular-nums}
+.sa-example{overflow-wrap:anywhere}
+.sa-example small{padding-right:18px}
+.book-actions{flex-wrap:wrap}
+#sa-talk{border-radius:12px;border:1px solid #b4d4c8;background:white;margin:12px 0;padding:22px;color:var(--sa-ink);scroll-margin-top:120px}
+#sa-talk p{margin:0 0 14px}
+#sa-talk output{display:block;margin:10px 0;font-size:.96rem;white-space:pre-line}
+.book-foot{margin:40px 0;padding:24px 0;border-top:1px solid var(--sa-rule);font-size:.94rem;color:#526962}
+.book-foot a{color:#13554c;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:940px){
+ #sa-regions{width:100%}.book-query{max-width:none}.book-select{flex:0 1 auto}
+}
+@media(max-width:620px){
+ .book-filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+ #sa-regions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.2fr 1.2fr}
+ #sa-regions button,#sa-index,.book-select select{font-size:.9rem}
+ #sa-regions button,#sa-index{padding:8px}
+ .book-select{grid-row:3}
+ .book-query{grid-column:1/-1}
+ #sa-directory{padding:0 10px 6px}
+ #sa-list button{grid-template-columns:1fr auto;gap:5px;padding:13px 5px}
+ #sa-list button span:nth-child(2){grid-row:2;grid-column:1/-1}
+ #sa-list button span:last-child{font-size:.86rem}
+ #sa-reader,#sa-talk{scroll-margin-top:145px}
+ #sa-rows td{white-space:normal}
+}
+
 </style>
 </head>
 
@@ -1803,14 +1858,32 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{
     <section id="cases-section" aria-labelledby="cases-title">
       <div class="sa-sec-title"><div><p class="sa-kicker">성북동 · 평창동 사례집</p>
         <h2 id="cases-title">우리 집과 어떤 고민이 비슷한가요?</h2></div>
-        <button class="sa-share" type="button" onclick="copyExample()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .4l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.4l-4 4a5 5 0 0 0 7 7l2-2"/></svg>사례 링크 복사</button>
+        <button class="sa-share" id="sa-share" hidden type="button" onclick="copyExample()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .4l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.4l-4 4a5 5 0 0 0 7 7l2-2"/></svg>사례 링크 복사</button>
       </div>
       <div id="sa-copy-info" role="status"></div>
+      <section class="book-tools" aria-label="사례집 찾기">
+        <div class="book-filters">
+          <div id="sa-regions" role="group" aria-label="사례 지역"></div>
+          <label class="book-select"><select aria-label="원고와 패키지 유무" id="sa-material">
+            <option value="all">자료 전체</option><option value="both">원고와 패키지</option>
+            <option value="pack">패키지만</option><option value="blog">원고만</option>
+            <option value="none">두 자료 미확인</option><option value="partial">일부 자료만</option>
+            <option value="missing">자료 없음</option></select></label>
+          <label class="book-query"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="sa-query" type="search" placeholder="번호 또는 고민 검색" aria-label="사례 번호 또는 고민 검색"></label>
+          <button type="button" id="sa-index" aria-expanded="false" aria-controls="sa-directory">전체 목록</button>
+        </div>
+        <div id="sa-directory" hidden>
+          <div class="book-line"><b id="sa-count" role="status"></b><button id="sa-reset" type="button">필터 초기화</button></div>
+          <div id="sa-list"></div>
+        </div>
+        <p id="sa-state" role="status">사례를 불러오고 있어요.</p>
+      </section>
+
       <div class="sa-examples" id="sa-examples" role="group" aria-label="건축주 고민으로 사례 선택"></div>
-      <article class="sa-spread">
+      <article class="sa-spread" id="sa-reader" hidden>
         <div class="sa-story">
           <span id="sa-location"></span>
-          <h3 id="sa-question" aria-live="polite"></h3>
+          <div id="sa-flags"></div><h3 tabindex="-1" id="sa-question" aria-live="polite"></h3>
           <p id="sa-story"></p>
           <div class="sa-advice"><strong>건축사가 먼저 볼 곳</strong><p id="sa-ask"></p></div>
           <p class="sa-source" id="sa-scope"></p>
@@ -1828,15 +1901,15 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{
             </div>
             <div id="sa-result" aria-live="polite"></div>
           </div>
-          <p class="sa-fine">근생은 근린생활시설을 뜻합니다. 2026년 기획 검토 당시 추정치로 토지비·감리비·세금·기타 부대비는 제외했습니다. 리모델링은 평당 공사비 500만 원과 설계비 30만 원을 가정했고, 신축은 플렉시티 추정액을 썼습니다. 실제 견적과 허용 용도는 대지별로 확인해야 합니다.</p>
+          <p class="sa-fine">근생은 근린생활시설입니다. 기획 당시 공사비와 설계비만 합산했으며 토지비·세금·기타 비용은 별도입니다. ‘—’는 해당 안을 검토하지 않았거나 수치를 확인할 수 없다는 뜻입니다. 실제 견적과 허용 용도는 대지별로 확인해야 합니다.</p>
         </div>
       </article>
-      <div class="sa-action">
+      <div class="sa-action" id="sa-tools" hidden>
         <div><strong>우리 집은 어느 쪽을 먼저 검토할까요?</strong>
         <p>라이트 오디트는 자료를 보고 핵심 위험과 다음 순서를 1장으로 정리합니다. 1일 · 50만 원</p></div>
         <button type="button" class="sa-solid" onclick="askExample()">이 사례로 진단 문의하기</button>
       </div>
-      <p class="sa-clarify">사례는 건축 기획 단계의 비교 자료입니다. 상담 문의 시 결제되지 않으며, 상세 설계나 4안 전체 분석은 별도 협의합니다.</p>
+      <p class="sa-clarify" id="sa-quote" hidden>사례는 건축 기획 단계의 비교 자료입니다. 상담 문의 시 결제되지 않으며, 상세 설계나 4안 전체 분석은 별도 협의합니다.</p>
     </section>
     <section class="section" id="personal-section">
       <h2 class="section-title">우리 집 진단은 어디까지 필요할까요?</h2>
@@ -3770,55 +3843,134 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{
   updateFiveMinChecklist();
   renderChecklist();
 
-// 공개를 위해 원고에서 따로 정리한 요약입니다. 직원용 데이터와는 연결하지 않습니다.
-// 순서: 기존 건물, 주택+근생, 근생, 단독주택. 면적은 평, 금액은 만 원.
-// 웹 주소 끝에 #sb53, #sb49, #pc48, #pc43을 붙이면 해당 비교표로 바로 이동합니다.
-const SA_CASES = [
- {id:"sb53",name:"성북동 #53",topic:"부모님과 살 집",
-  question:"부모님이 지내실 1층은 신축하면 얼마나 넓어질까요?",
-  story:"단독주택을 새로 짓는 안은 고치는 안보다 공사비와 설계비가 약 5억 8,687만 원 더 들어요. 1층은 12.52평, 2층은 42.01평 커지고 기존 지하는 사라집니다. 정작 필요한 공간은 어느 층일까요?",
-  ask:"기존 1층 도면에 침대부터 놓아 봅니다. 밤에 일어나 욕실까지 갈 때 계단이나 문턱을 지나야 하는지, 벽을 옮길 수 있는지 확인해요.",
-  scope:"기존 지하 포함 2층 주택과 신축 세 가지 안을 비교했습니다.",
-  areas:[135.31,215.62,215.62,143.75],costs:[71713,197400,198400,130400],pair:[0,3]},
- {id:"sb49",name:"성북동 #49",topic:"1층은 가게로",
-  question:"건물은 두 배 가까이 커지는데 우리 집은 왜 작아질까요?",
-  story:"지하와 1층을 가게에 내주고 2층에 사는 계획입니다. 주택과 근생을 함께 지으면 연면적은 110.81평 늘지만, 지상에서 가족이 쓸 주택 면적은 83.59평에서 74.60평으로 줄어요.",
-  ask:"손님은 길에서 가게로, 가족은 마당에서 집으로 바로 들어갈 수 있을까요? 두 길의 높이와 출입구를 단면도 한 장에 그려 봅니다.",
-  scope:"주택과 근생을 함께 짓는 안의 주택 면적에는 공용부가 포함됩니다.",
-  areas:[112.98,223.79,223.79,149.19],costs:[59881,204900,205900,135300],pair:[0,1]},
- {id:"pc48",name:"평창동 #48",topic:"지하도 임대할 때",
-  question:"42억 원 넘게 더 써도 지상은 0.54㎡만 늘어난다면요?",
-  story:"주택과 근생을 함께 짓는 안에서 근생만 짓는 안으로 바꾸니 연면적이 1,528.64㎡ 늘었어요. 그중 1,528.10㎡가 지하입니다. 건물 크기만 보고 기대 임대료를 정하기 어려운 이유예요.",
-  ask:"도로에서 지하 가게까지 손님이 어떻게 들어올지 단면도로 확인합니다. 업종과 허용 면적을 확인하기 전에는 임대수입을 확정하지 않아요.",
-  scope:"리모델링은 기존 한 동, 신축은 두 필지를 합친 가정입니다. 근생안은 인허가 가능성을 별도로 검토해야 합니다.",
-  areas:[119.88,742.62,1205.03,517.63],costs:[63535,679900,1108600,469500],pair:[1,2]},
- {id:"pc43",name:"평창동 #43",topic:"여러 집을 한 채로",
-  question:"세 집을 헐고 한 채로 지으면 몇 평이나 넓어질까요?",
-  story:"단독주택으로 신축하면 연면적은 약 한 평 늘어요. 지하가 97.60㎡ 줄고 지상은 100.90㎡ 늘기 때문입니다. 지상 면적을 늘리는 데 얼마를 쓸지 따로 생각해 볼 만해요.",
-  ask:"세 집의 준공 연도는 1979년, 1997년, 2019년이에요. 가장 최근에 지은 집까지 전부 고쳐야 하는지, 동별로 필요한 공사를 먼저 나눕니다.",
-  scope:"기존 세 동을 모두 고치는 안과 세 필지를 합쳐 새로 짓는 안을 비교했습니다.",
-  areas:[190.67,287.50,287.50,191.66],costs:[101053,263200,264500,173900],pair:[0,3]}
-];
+const SA_BOOK=false;
+const SERIES_ORIGIN='https://space-auditor-cases.felinethistle6.chatgpt.site';
+let SA_CASES=[],saRegion='',saSource='',saLoading=false;
+const saType=c=>c.blog?(c.pack?'both':'blog'):(c.pack?'pack':'none');
+const saMaterial=c=>({both:'원고 · 패키지',pack:'패키지만',blog:'원고만',none:c.partial?'일부 자료만':'자료 없음'})[saType(c)];
+const saValid=c=>/^(pc|sb)[1-9][0-9]{0,3}$/.test(c.id)&&['topic','question','story','ask','scope'].every(k=>typeof c[k]==='string')&&[c.areas,c.costs].every(a=>Array.isArray(a)&&a.length===4&&a.every(n=>n===null||Number.isFinite(n)))&&Array.isArray(c.pair)&&c.pair.length===2&&c.pair.every(n=>[0,1,2,3].includes(n))&&c.pair[0]!==c.pair[1];
+const saText=(tag,s)=>{const n=document.createElement(tag);n.textContent=s;return n};
+const isReady=c=>c.areas.some(v=>v!==null)||c.costs.some(v=>v!==null);
+function showDetail(c){
+ const el=elem('sa-reader'),ready=isReady(c);
+ el.hidden=false;el.classList.toggle('no-numbers',!ready);
+ el.querySelector('.sa-cost').hidden=!ready;
+ el.querySelector('.sa-advice').hidden=!c.ask;
+ elem('sa-tools').hidden=!ready;
+ elem('sa-quote').hidden=!ready;
+ elem('sa-share').hidden=false;
+ elem('sa-flags').replaceChildren();
+ for(const [txt,ok] of [['4안 원고',c.blog],['6단계 패키지',c.pack]]){
+   const tag=saText('span',txt+(ok?' 있음':' 미확인'));tag.dataset.absent=String(!ok);elem('sa-flags').append(tag)
+ }
+ if(c.partial)elem('sa-flags').append(saText('span','일부 자료만'));
+ elem('sa-location').textContent=c.name+'  /  '+(ready?'기획 검토':'자료 확인 중');
+ if(elem('sa-talk'))elem('sa-talk').hidden=true;
+}
+function directory(open){
+ elem('sa-index').setAttribute('aria-expanded',String(open));elem('sa-directory').hidden=!open;
+ elem('sa-index').textContent=open?'목록 닫기':'전체 목록';
+ if(open)listBook();
+}
+function matches(c,type){return type==='all'||type==='missing'&&(saType(c)==='none'&&!c.partial)||type==='partial'&&c.partial||saType(c)===type}
+function filterLabels(){
+ const all=SA_CASES.filter(x=>x.id.startsWith(saRegion));
+ for(const option of elem('sa-material').options){
+  option.dataset.title=option.dataset.title||option.textContent;
+  option.textContent=option.dataset.title+' '+all.filter(x=>matches(x,option.value)).length;
+ }
+}
+function listBook(){
+ const q=elem('sa-query').value.replace(/[\s#]/g,'').toLowerCase(),sel=elem('sa-material').value;
+ const bynum=q.match(/^(성북동|평창동|sb|pc)?0*(\d+)$/);
+ const result=SA_CASES.filter(c=>c.id.startsWith(saRegion)&&matches(c,sel)&&(bynum?((!bynum[1]||c.name.startsWith(bynum[1])||c.id.startsWith(bynum[1]))&&+c.id.slice(2)===+bynum[2]):[c.name,c.topic,c.question,c.story,c.ask].join('').replace(/[\s#]/g,'').toLowerCase().includes(q)));
+ elem('sa-count').textContent='검색 결과 '+result.length+'건';
+ const target=elem('sa-list');target.replaceChildren();
+ for(const c of result){
+  const btn=saText('button','');btn.type='button';btn.dataset.missing=String(saType(c)==='none');btn.setAttribute('aria-current',String(saChosen?.id===c.id));
+  btn.append(saText('strong',c.name),saText('span',isReady(c)?c.question:'자료 확인 중'),saText('span',saMaterial(c)));
+  btn.onclick=()=>{selectExample(c,null,true);directory(false);elem('sa-reader').scrollIntoView({block:'start'});elem('sa-question').focus({preventScroll:true})};target.append(btn);
+ }
+ if(!result.length)target.append(saText('p','조건에 맞는 사례가 없어요. 지역이나 자료 조건을 바꿔 보세요.'));
+ target.scrollTop=0;
+}
+function bookRegion(key){
+ saRegion=key;
+ for(const button of elem('sa-regions').children)button.setAttribute('aria-pressed',String(button.dataset.value===key));
+ filterLabels();directory(true)
+}
+function caseMenu(){
+ const group=elem('sa-regions');group.replaceChildren();
+ for(const [k,name] of [['','전체'],['sb','성북동'],['pc','평창동']]){
+   const b=saText('button',name+' '+SA_CASES.filter(c=>c.id.startsWith(k)).length);b.type='button';b.dataset.value=k;b.setAttribute('aria-pressed',String(k===saRegion));b.onclick=()=>bookRegion(k);group.append(b)
+ }
+ filterLabels();
+ const slot=elem('sa-examples');slot.replaceChildren();
+ const choices=[...new Set([SA_CASES.find(c=>c.id===saChosen?.id),...['sb53','sb49','pc48','pc43'].map(k=>SA_CASES.find(c=>c.id===k)),...SA_CASES.filter(isReady)].filter(Boolean))].slice(0,4);
+ for(const c of choices){
+   const b=saText('button','');b.type='button';b.className='sa-example';b.dataset.id=c.id;b.append(saText('small',c.name),c.topic);b.onclick=()=>{selectExample(c,null,true);directory(false)};slot.append(b)
+ }
+ if(!elem('sa-directory').hidden)listBook()
+}
+async function fetchCases(first=false){
+ if(saLoading)return;
+ saLoading=true;
+ try{
+  const url=SA_BOOK?'/api/cases':SERIES_ORIGIN+'/api/cases';
+  const r=await fetch(url,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(12000)});
+  if(!r.ok)throw Error();
+  const data=await r.json();
+  if(!Array.isArray(data.cases)||!data.cases.every(saValid))throw Error();
+  const version=JSON.stringify(data.cases.map(x=>[x.id,x.rev]));
+  if(version===saSource){if(elem('sa-state').dataset.retry)elem('sa-state').textContent='';return}
+  saSource=version;
+  const prior=saChosen?.id, pair=prior?pairNow():null;
+  SA_CASES=data.cases.map(c=>({...c,name:(c.id.startsWith('sb')?'성북동':'평창동')+' #'+c.id.slice(2)})).sort((a,b)=>+b.id.slice(2)- +a.id.slice(2)||b.id.localeCompare(a.id));
+  const old=SA_CASES.find(c=>c.id===prior);
+  if(saInquiry&&!SA_CASES.some(x=>x.id===saInquiry.id))clearExample();
+  elem('sa-state').textContent='';delete elem('sa-state').dataset.retry;
+  if(!SA_CASES.length){
+    saChosen=null;caseMenu();
+    for(const id of ['sa-reader','sa-tools','sa-quote','sa-share','sa-talk'])if(elem(id))elem(id).hidden=true;
+    elem('sa-state').textContent='공개된 사례가 없습니다.';return;
+  }
+  if(first||!prior){
+   if(!saReadHash()){
+    selectExample(SA_CASES.find(c=>c.id==='sb53')||SA_CASES[0]);
+    if(/^#(?:sb|pc)\d+/.test(location.hash))elem('sa-state').textContent='이 번호는 현재 비공개입니다. 다른 사례를 소개할게요.';
+   }
+  }else if(old){selectExample(old,pair)}
+  else{selectExample(SA_CASES[0]);saLinkState();elem('sa-state').textContent='선택한 사례의 공개가 중단되어 다른 사례를 보여 드려요.'}
+ }catch{
+   const state=elem('sa-state');state.dataset.retry='1';state.textContent=saChosen?'최신 자료를 확인하지 못했어요. ':'사례집에 연결하지 못했어요. ';
+   const b=saText('button','다시 불러오기');b.type='button';b.className='sa-share';b.onclick=()=>fetchCases(!saChosen);
+   const link=saText('a','사례집 직접 열기');link.href=SERIES_ORIGIN+'/'+location.hash;link.target='_blank';link.rel='noopener';
+   state.append(b,' · ',link)
+ }finally{saLoading=false}
+}
+
 const planNames=["그린리모델링","주택 + 근생 신축","근생 신축","단독주택 신축"];
 const elem=id=>document.getElementById(id);
-const saPrompt=elem("contact-message").placeholder;
+const saPrompt=elem("contact-message")?.placeholder;
 let previousPair=[0,3];
 const formatArea=n=>n.toLocaleString("ko-KR",{minimumFractionDigits:2,maximumFractionDigits:2})+"평";
 function won(v){
+  if(v===0)return "0 원";
   const hi=Math.floor(v/10000), lo=v%10000;
   return (hi?hi.toLocaleString("ko-KR")+"억":"")+(hi&&lo?" ":"")+(lo?lo.toLocaleString("ko-KR")+"만":"")+" 원";
 }
-let saChosen=SA_CASES[0],saInquiry=null,saInView=false,saLastView="";
+let saChosen=null,saInquiry=null,saInView=false,saLastView="";
 function pairNow(){return [+elem("sa-from").value,+elem("sa-to").value]}
 function caseKey(){const [a,b]=pairNow();return saChosen.id+"-"+(a+1)+"-"+(b+1)}
 function saEvent(action){
+  if(!saChosen)return;
   const [a,b]=pairNow();trackAuditor(action,{case_id:saChosen.id,base_option:a+1,compare_option:b+1})
 }
 function saRecordView(){
-  if(saInView && saLastView!==saChosen.id){saEvent("case_view");saLastView=saChosen.id}
+  if(saChosen && saInView && saLastView!==saChosen.id){saEvent("case_view");saLastView=saChosen.id}
 }
 function saLinkState(){
-  if(location.protocol==="file:")return;
+  if(!saChosen||location.protocol==="file:")return;
   try{history.replaceState(null,"","#"+caseKey())}catch{}
 }
 function saDiff(source){
@@ -3831,15 +3983,17 @@ function saDiff(source){
   previousPair=[a,b];
   for(const [idx,tr] of [...elem("sa-rows").rows].entries())tr.dataset.pick=String(idx===a||idx===b);
   const cash=saChosen.costs[b]-saChosen.costs[a],space=Math.round(saChosen.areas[b]*100)-Math.round(saChosen.areas[a]*100);
-  const deltaCash=cash?"약 "+won(Math.abs(cash))+(cash>0?" 증가":" 감소"):"비용 동일";
-  const deltaArea=space?"연면적 "+formatArea(Math.abs(space)/100)+(space>0?" 증가":" 감소"):"연면적 동일";
+  const deltaCash=[a,b].some(i=>saChosen.costs[i]===null)?"비용 비교 자료 부족":cash?"약 "+won(Math.abs(cash))+(cash>0?" 증가":" 감소"):"비용 동일";
+  const deltaArea=[a,b].some(i=>saChosen.areas[i]===null)?"연면적 비교 자료 부족":space?"연면적 "+formatArea(Math.abs(space)/100)+(space>0?" 증가":" 감소"):"연면적 동일";
   elem("sa-result").textContent=deltaCash+" · "+deltaArea;
   if(source){saLinkState();saEvent("case_compare");elem("sa-copy-info").textContent=""}
 }
 function selectExample(item,pair,manual=false){
   saChosen=item;
+  if(![...elem("sa-examples").children].some(b=>b.dataset.id===item.id)||!manual)caseMenu();
+  elem("sa-state").textContent="";
   elem("sa-copy-info").textContent="";
-  elem("sa-location").textContent=item.name+"   /   기획 검토";
+  showDetail(item);
   for(const field of ["question","story","ask","scope"])elem("sa-"+field).textContent=item[field];
   const sb=item.id.startsWith("sb");
   elem("sa-drawing").hidden=sb;elem("sa-second").hidden=!sb;
@@ -3848,7 +4002,7 @@ function selectExample(item,pair,manual=false){
   planNames.forEach((label,i)=>{
     const row=rows.insertRow(),t=document.createElement("th"),no=document.createElement("span");
     t.scope="row";no.textContent="0"+(i+1);t.append(no,label);row.append(t);
-    row.insertCell().textContent=formatArea(item.areas[i]);row.insertCell().textContent=won(item.costs[i]);
+    row.insertCell().textContent=item.areas[i]===null?"—":formatArea(item.areas[i]);row.insertCell().textContent=item.costs[i]===null?"—":won(item.costs[i]);
   });
   const [a,b]=pair||item.pair;elem("sa-from").value=a;elem("sa-to").value=b;
   saDiff();saRecordView();
@@ -3870,8 +4024,8 @@ function saReadHash(){
   scrollToSection("cases-section");return true;
 }
 async function copyExample(){
-  const url=(SA_LIVE?location.origin+location.pathname:"https://space-auditor.com/")+"#"+caseKey();
-  const mark=SA_LIVE?"":"개편 후 사용할 주소입니다. ";
+  const url=(SA_LIVE?location.origin+location.pathname:SERIES_ORIGIN+"/")+"#"+(isReady(saChosen)?caseKey():saChosen.id);
+  const mark="";
   const line=elem("sa-copy-info");
   try{await navigator.clipboard.writeText(url);line.textContent=mark+"복사한 주소  "+url;saEvent("case_share")}
   catch{line.textContent=mark+"아래 주소를 선택해 복사하세요. "+url}
@@ -3891,16 +4045,19 @@ function askExample(){
   elem("contact-message").placeholder="우리 집은 어떤 점이 비슷한가요? 해결하고 싶은 문제를 한 줄로 적어 주세요.";
 }
 function setupExamples(){
-  for(const c of SA_CASES){
-    const btn=document.createElement("button"),tag=document.createElement("small");
-    btn.type="button";btn.className="sa-example";btn.dataset.id=c.id;
-    tag.textContent=c.name;btn.append(tag,c.topic);btn.onclick=()=>selectExample(c,null,true);elem("sa-examples").append(btn);
-  }
+
+  elem('sa-index').onclick=()=>directory(elem('sa-directory').hidden);
+  elem('sa-material').onchange=()=>directory(true);
+  elem('sa-query').oninput=()=>directory(true);
+  elem('sa-query').onkeydown=e=>{if(e.key==='Enter'&&elem('sa-list').children.length===1)elem('sa-list').querySelector('button')?.click()};
+  elem('sa-reset').onclick=()=>{elem('sa-query').value='';elem('sa-material').value='all';bookRegion('')};
   for(const id of ["sa-from","sa-to"]){
     planNames.forEach((plan,i)=>elem(id).add(new Option(plan,i)));
     elem(id).onchange=()=>saDiff(id)
   }
-  if(!saReadHash())selectExample(SA_CASES[0]);
+  fetchCases(true);
+  window.setInterval(()=>{if(!document.hidden)fetchCases()},60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)fetchCases()});
   window.addEventListener("hashchange",saReadHash);
   if("IntersectionObserver" in window)new IntersectionObserver(([item])=>{
     saInView=item.isIntersecting;saRecordView()
