@@ -2831,7 +2831,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{
         </label>
         <div class="notice-strip">
           개인정보 수집·이용 안내: 수집 항목은 성함/닉네임, 연락처, 이메일, 대상지 주소 또는 지역, 문의 내용이며,
-          이용 목적은 상담 회신, 서비스 안내, 문의 이력 관리입니다. 보유 기간은 상담 종료 후 1년 또는 삭제 요청 시까지입니다.
+          참고 사례와 유입 경로도 함께 기록합니다. 이용 목적은 상담 회신, 서비스 안내, 문의 이력 관리입니다. 보유 기간은 상담 종료 후 1년 또는 삭제 요청 시까지입니다.
           동의를 거부할 수 있으며, 동의하지 않을 경우 상담 회신이 제한될 수 있습니다.
         </div>
 
@@ -2844,7 +2844,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{
 
         <div class="cta-row">
           <button class="btn ghost" onclick="showPanel('home-panel')">처음 화면으로</button>
-          <button class="btn green" onclick="trackAuditor('click_talk_cta'); window.open('https://talk.naver.com/W4HB1I','_blank')">네이버 톡톡 상담</button>
+          <button class="btn green" onclick="trackAuditor('click_talk_cta'); window.open(crmTalk(saInquiry?.id||crmStart),'_blank','noopener')">네이버 톡톡 상담</button>
         </div>
       </div>
     </section>
@@ -2881,7 +2881,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{
       </label>
       <div class="notice-strip">
         개인정보 수집·이용 안내: 수집 항목은 성함/닉네임, 연락처, 이메일, 체크리스트 결과, 걱정되는 내용이며,
-        이용 목적은 상담 회신, 서비스 안내, 문의 이력 관리입니다. 보유 기간은 상담 종료 후 1년 또는 삭제 요청 시까지입니다.
+        참고 사례와 유입 경로도 함께 기록합니다. 이용 목적은 상담 회신, 서비스 안내, 문의 이력 관리입니다. 보유 기간은 상담 종료 후 1년 또는 삭제 요청 시까지입니다.
         동의를 거부할 수 있으며, 동의하지 않을 경우 상담 회신이 제한될 수 있습니다.
       </div>
 
@@ -2954,7 +2954,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{
 </main>
 
 <div class="floating-cta">
-  <button class="talk" onclick="trackAuditor('click_talk_floating'); window.open('https://talk.naver.com/W4HB1I','_blank')">톡톡 상담</button>
+  <button class="talk" onclick="trackAuditor('click_talk_floating'); window.open(crmTalk(saInquiry?.id||crmStart),'_blank','noopener')">톡톡 상담</button>
   <button class="apply" onclick="showPanel('contact-panel')">오디트 문의</button>
 </div>
 
@@ -3125,16 +3125,39 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{
     }
   }
 
+
+const crmQuery=new URLSearchParams(location.search);
+const crmStart=(location.hash.match(/^#((?:pc|sb)[1-9]\d{0,3})(?:-[1-4]-[1-4])?$/)||[])[1]||"";
+const crmChannel=/^(blog|cafe|youtube|instagram|clip|블로그|카페|유튜브|인스타|클립)$/.test(crmQuery.get('utm_source'))?crmQuery.get('utm_source'):'홈페이지';
+const crmRef=/^[\w가-힣.-]{1,120}$/.test(crmQuery.get('utm_content')||'')?crmQuery.get('utm_content'):'';
+function crmTalk(id){
+  const suffix=/^[a-z]+$/.test(crmChannel)?'_'+crmChannel:'';
+  const from=id&&(crmRef.startsWith(id+suffix+'_')&&suffix&&/^[\w-]+$/.test(crmRef)?crmRef:id+suffix);
+  return 'https://talk.naver.com/W4HB1I'+(from?'?from='+encodeURIComponent(from):'')
+}
+async function crmRequest(data){
+ try{
+  const res=await fetch(SERIES_ORIGIN+'/api/intake/web',{method:'POST',mode:'cors',credentials:'omit',redirect:'error',keepalive:true,
+    headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data),signal:AbortSignal.timeout(18000)});
+  return res.ok&&(await res.json()).ok===true;
+ }catch{return false}
+}
   async function sendLead(payload) {
     if(!SA_LIVE)return false;
     const reference = (saInquiry && payload.type==="contact") ? {case_id:saInquiry.id,base_option:saInquiry.from,compare_option:saInquiry.to} : {};
+    const mark=new Date().toISOString(), id=crypto.randomUUID();
+    const refCase=reference.case_id||(!saInquiry && crmRef && crmStart && crmRef.startsWith(crmStart+'_') ? crmStart : '');
     const enriched = {
-      timestamp: new Date().toISOString(),
+      timestamp:mark,submittedAt:mark,crm_id:id,case_id:refCase,utm_source:crmChannel,utm_content:crmRef,consent:true,
       source: "space-auditor.com",
       ...payload
     };
 
     const bodyText = JSON.stringify(enriched);
+    const short=(s,n)=>String(s||'').trim().slice(0,n);
+    const notified=crmRequest({key:id,name:short(payload.name,100),phone:short(payload.phone,60),email:short(payload.email,250),
+      address:short(payload.location,350),product:short(payload.product,140),message:short(payload.message,4000),caseId:refCase,
+      channel:crmChannel,ref:crmRef,consent:true,extra:''});
 
     trackAuditor("lead_submit_try", { ...reference,
       lead_type: enriched.type || "unknown",
@@ -3153,7 +3176,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{
             method: "website_form"
           };
           trackAuditor("lead_dispatch", {...leadParams,...reference});
-          return true;
+          await notified; return true;
         }
       }
 
@@ -3171,9 +3194,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{
         method: "website_form"
       };
       trackAuditor("lead_dispatch", {...leadParams,...reference});
-      return true;
+      await notified; return true;
     } catch (error) {
-      console.error(error);
+      if(await notified)return true;
       trackAuditor("lead_submit_error", {
         lead_type: enriched.type || "unknown",
         product_name: enriched.product || ""
@@ -3459,7 +3482,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{
       </label>
       <div class="notice-strip">
         개인정보 수집·이용 안내: 수집 항목은 성함/닉네임, 연락처, 이메일, 진단 결과, 현재 상황이며,
-        이용 목적은 상담 회신, 서비스 안내, 문의 이력 관리입니다. 보유 기간은 상담 종료 후 1년 또는 삭제 요청 시까지입니다.
+        참고 사례와 유입 경로도 함께 기록합니다. 이용 목적은 상담 회신, 서비스 안내, 문의 이력 관리입니다. 보유 기간은 상담 종료 후 1년 또는 삭제 요청 시까지입니다.
         동의를 거부할 수 있으며, 동의하지 않을 경우 상담 회신이 제한될 수 있습니다.
       </div>
       <button class="btn primary full" onclick="submitQuizLead()">진단 결과와 함께 상담 신청</button>
